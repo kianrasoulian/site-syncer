@@ -1,0 +1,18 @@
+.site-syncer-wrap .site-syncer-role{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:12px;font-size:12px;vertical-align:middle;background:#dcdcde;color:#1d2327}
+.site-syncer-wrap .site-syncer-role-source{background:#dbeafe;color:#1e3a8a}
+.site-syncer-wrap .site-syncer-role-destination{background:#dcfce7;color:#14532d}
+.site-syncer-wrap .site-syncer-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}
+.site-syncer-wrap .site-syncer-card{background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:12px 14px}
+.site-syncer-wrap .site-syncer-card-title{color:#646970;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.site-syncer-wrap .site-syncer-card-value{font-size:18px;font-weight:600;margin-top:4px}
+.site-syncer-wrap .site-syncer-card-sub{color:#646970;font-size:12px;margin-top:4px;word-break:break-word}
+.site-syncer-wrap .site-syncer-ok{color:#008a20}
+.site-syncer-wrap .site-syncer-bad{color:#b32d2e}
+.site-syncer-wrap .site-syncer-inline{display:inline-block;margin:0 6px 6px 0}
+.site-syncer-wrap .site-syncer-level,.site-syncer-wrap .site-syncer-status{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#f0f0f1}
+.site-syncer-wrap .site-syncer-level-warning,.site-syncer-wrap .site-syncer-status-pending,.site-syncer-wrap .site-syncer-status-missing_dependencies,.site-syncer-wrap .site-syncer-status-missing_files{background:#fcf0c3}
+.site-syncer-wrap .site-syncer-level-error,.site-syncer-wrap .site-syncer-status-failed,.site-syncer-wrap .site-syncer-status-error{background:#facfd2}
+.site-syncer-wrap .site-syncer-status-done,.site-syncer-wrap .site-syncer-status-applied{background:#d1f5d8}
+.site-syncer-wrap .site-syncer-msg{font-size:12px;word-break:break-word}
+.site-syncer-wrap .site-syncer-check{display:inline-block;min-width:260px;margin:0 12px 6px 0}
+.site-syncer-wrap .site-syncer-secret{font-size:14px;padding:6px 8px;user-select:all}
