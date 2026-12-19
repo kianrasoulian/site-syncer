@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How Site Syncer synchronizes a Source site to a Destination site</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/>
+    </marker>
+    <style>
+      .t { font-size: 15px; font-weight: 600; fill: #0f172a; }
+      .s { font-size: 12.5px; fill: #475569; }
+      .m { font-size: 12px; fill: #334155; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .l { font-size: 12px; fill: #475569; }
+      .h { font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+      .n { font-size: 12px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="800" fill="#ffffff"/>
+
+  <!-- Panels -->
+  <rect x="20" y="60" width="420" height="710" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <rect x="560" y="60" width="420" height="710" rx="14" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="230" y="40" class="h" fill="#1d4ed8" text-anchor="middle">SOURCE SITE</text>
+  <text x="770" y="40" class="h" fill="#15803d" text-anchor="middle">DESTINATION SITE</text>
+  <text x="500" y="40" class="l" text-anchor="middle">one-way</text>
+  <line x1="465" y1="35" x2="535" y2="35" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)" transform="translate(0,10)"/>
+
+  <!-- Source 1: edit -->
+  <rect x="40" y="100" width="380" height="66" rx="10" class="box"/>
+  <circle cx="64" cy="122" r="11" fill="#2563eb"/><text x="64" y="126" class="n">1</text>
+  <text x="84" y="127" class="t">Someone edits content</text>
+  <text x="84" y="150" class="s">posts, pages, terms, comments, media, menus, settings</text>
+
+  <line x1="230" y1="166" x2="230" y2="188" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="242" y="182" class="l">WordPress hooks</text>
+
+  <!-- Source 2: queue -->
+  <rect x="40" y="190" width="380" height="66" rx="10" class="box"/>
+  <circle cx="64" cy="212" r="11" fill="#2563eb"/><text x="64" y="216" class="n">2</text>
+  <text x="84" y="217" class="t">Queue the change</text>
+  <text x="84" y="240" class="s"><tspan class="m">wp_site_syncer_queue</tspan> · repeated edits merged</text>
+
+  <line x1="230" y1="256" x2="230" y2="278" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="242" y="272" class="l">WP-Cron or Action Scheduler</text>
+
+  <!-- Source 3: payload -->
+  <rect x="40" y="280" width="380" height="96" rx="10" class="box"/>
+  <circle cx="64" cy="302" r="11" fill="#2563eb"/><text x="64" y="306" class="n">3</text>
+  <text x="84" y="307" class="t">Build the payload at send time</text>
+  <text x="84" y="332" class="s">local IDs  →  <tspan class="m">{{sitesyncer:post:12}}</tspan></text>
+  <text x="84" y="355" class="s">source URLs  →  <tspan class="m">{{sitesyncer:url:home}}</tspan></text>
+
+  <!-- Request arrow -->
+  <line x1="420" y1="313" x2="578" y2="313" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="500" y="298" class="l" text-anchor="middle" fill="#1d4ed8">HTTPS POST</text>
+  <text x="500" y="333" class="l" text-anchor="middle">HMAC-SHA256</text>
+  <text x="500" y="349" class="l" text-anchor="middle">signed</text>
+
+  <!-- Destination note -->
+  <rect x="580" y="100" width="380" height="156" rx="10" fill="#ffffff" stroke="#86efac" stroke-dasharray="5 4"/>
+  <text x="600" y="127" class="t">The Destination only receives</text>
+  <text x="600" y="155" class="s">• No capture hooks: it never sends content back.</text>
+  <text x="600" y="178" class="s">• Its own posts, terms and comments are never</text>
+  <text x="612" y="196" class="s">touched.</text>
+  <text x="600" y="219" class="s">• Never assumes the same post IDs as the Source.</text>
+  <text x="600" y="242" class="s">• Requests without a valid signature are refused.</text>
+
+  <!-- Destination 4: verify -->
+  <rect x="580" y="280" width="380" height="66" rx="10" class="box"/>
+  <circle cx="604" cy="302" r="11" fill="#16a34a"/><text x="604" y="306" class="n">4</text>
+  <text x="624" y="307" class="t">Verify the request</text>
+  <text x="624" y="330" class="s">signature, timestamp + nonce, site pairing</text>
+
+  <line x1="770" y1="346" x2="770" y2="368" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Destination 5: dedupe -->
+  <rect x="580" y="370" width="380" height="66" rx="10" class="box"/>
+  <circle cx="604" cy="392" r="11" fill="#16a34a"/><text x="604" y="396" class="n">5</text>
+  <text x="624" y="397" class="t">Skip duplicate and stale events</text>
+  <text x="624" y="420" class="s">received ledger, version check</text>
+
+  <line x1="770" y1="436" x2="770" y2="458" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Destination 6: translate -->
+  <rect x="580" y="460" width="380" height="66" rx="10" class="box"/>
+  <circle cx="604" cy="482" r="11" fill="#16a34a"/><text x="604" y="486" class="n">6</text>
+  <text x="624" y="487" class="t">Turn tokens into local IDs and URLs</text>
+  <text x="624" y="510" class="s"><tspan class="m">wp_site_syncer_map</tspan>: source ID → local ID</text>
+
+  <line x1="770" y1="526" x2="770" y2="548" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Destination 7: write -->
+  <rect x="580" y="550" width="380" height="66" rx="10" class="box"/>
+  <circle cx="604" cy="572" r="11" fill="#16a34a"/><text x="604" y="576" class="n">7</text>
+  <text x="624" y="577" class="t">Write with WordPress APIs</text>
+  <text x="624" y="600" class="s">never raw SQL on serialized data</text>
+
+  <!-- Destination media note -->
+  <rect x="580" y="640" width="380" height="110" rx="10" fill="#ffffff" stroke="#86efac" stroke-dasharray="5 4"/>
+  <text x="600" y="667" class="t">Media files</text>
+  <text x="600" y="692" class="s">Uploaded in chunks, each checked with SHA-256.</text>
+  <text x="600" y="715" class="s">Originals and sizes are saved in the Destination's</text>
+  <text x="600" y="733" class="s">own uploads folder.</text>
+
+  <!-- Response arrow -->
+  <line x1="580" y1="583" x2="422" y2="583" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="500" y="568" class="l" text-anchor="middle" fill="#15803d">signed result</text>
+  <text x="500" y="603" class="l" text-anchor="middle">per event</text>
+
+  <!-- Source 8: results -->
+  <rect x="40" y="550" width="380" height="200" rx="10" class="box"/>
+  <circle cx="64" cy="572" r="11" fill="#2563eb"/><text x="64" y="576" class="n">8</text>
+  <text x="84" y="577" class="t">Handle each result</text>
+
+  <circle cx="62" cy="606" r="5" fill="#16a34a"/>
+  <text x="76" y="610" class="s"><tspan class="m">applied</tspan>, <tspan class="m">duplicate</tspan>, <tspan class="m">stale</tspan>: done</text>
+  <circle cx="62" cy="634" r="5" fill="#f59e0b"/>
+  <text x="76" y="638" class="s">missing dependencies: send them first, retry</text>
+  <circle cx="62" cy="662" r="5" fill="#f59e0b"/>
+  <text x="76" y="666" class="s">missing files: upload them, retry</text>
+  <circle cx="62" cy="690" r="5" fill="#f59e0b"/>
+  <text x="76" y="694" class="s">network error or firewall: wait longer, retry</text>
+  <circle cx="62" cy="718" r="5" fill="#dc2626"/>
+  <text x="76" y="722" class="s">5 failed attempts: "failed", retry by hand</text>
+
+  <!-- Retry loop -->
+  <path d="M40 690 H30 V223 H38" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="25" y="460" class="l" fill="#b45309" text-anchor="middle" transform="rotate(-90 25 460)">automatic retry</text>
+</svg>

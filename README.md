@@ -12,34 +12,7 @@ One-way, event-driven synchronization from a **Source** WordPress site to an ind
 
 ## 1. How synchronization works
 
-```
- Source                                               Destination
- ──────                                               ───────────
- edit post / term / comment / media / setting
-        │  WordPress hooks
-        ▼
- wp_site_syncer_queue  (1 pending row per entity)
-        │  WP-Cron or Action Scheduler
-        ▼
- Dispatcher ── builds payload at send time
-        │      local IDs -> {{sitesyncer:post:12}} tokens
-        │      source URLs -> {{sitesyncer:url:home}} tokens
-        │
-        │  HTTPS POST /wp-json/site-syncer/v1/events
-        │  HMAC-SHA256 signed, timestamp + nonce
-        ├────────────────────────────────────────────────► verify signature, pairing, nonce
-        │                                                  received ledger (ignore duplicates)
-        │                                                  version check (ignore stale events)
-        │                                                  resolve tokens -> local IDs / URLs
-        │                                                  write with WordPress APIs
-        │◄──────────── signed per-event result ───────────  wp_site_syncer_map (source -> local IDs)
-        ▼
- applied / duplicate / stale  -> done
- missing_dependencies         -> send the missing items first, retry
- missing_files                -> upload files in chunks (SHA-256 checked), retry
- network or server error      -> retry with exponential backoff
- permanent error              -> "failed", shown in the admin screen and the log
-```
+<p align="center"><img src="docs/how-it-works.svg" alt="Site Syncer flow: on the Source, an edit is queued, the payload is built with ID and URL tokens and sent as a signed HTTPS POST. The Destination verifies the request, skips duplicate and stale events, turns tokens into local IDs and URLs, writes with WordPress APIs and returns a signed result per event. The Source marks the event done, sends missing items or files first, or retries; after 5 failed attempts the event waits for a manual retry." width="900"></p>
 
 Key properties:
 
